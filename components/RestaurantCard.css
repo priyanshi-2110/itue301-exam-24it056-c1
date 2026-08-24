@@ -1,0 +1,46 @@
+.restaurant-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+  width: 300px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.restaurant-card h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.restaurant-card p {
+  margin: 8px 0;
+  color: #666;
+}
+
+.open,
+.closed {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.open {
+  color: #137333;
+  background: #e6f4ea;
+}
+
+.closed {
+  color: #b3261e;
+  background: #fce8e6;
+}
