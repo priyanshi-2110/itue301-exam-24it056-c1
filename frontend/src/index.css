@@ -4,8 +4,16 @@
   box-sizing: border-box;
 }
 
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #17243a;
+  background: #f3f6fb;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
   font-family: 'Inter', sans-serif;
   background: #f3f6fb;
   color: #17243a;
@@ -15,115 +23,182 @@ body {
   min-height: 100vh;
 }
 
+/* Navigation */
 nav {
+  min-height: 72px;
   background: #102544;
-  padding: 20px 7%;
+  padding: 16px 7%;
   display: flex;
   align-items: center;
-  gap: 25px;
+  justify-content: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
   box-shadow: 0 3px 12px #0002;
 }
 
 nav a {
-  color: white;
+  color: #ffffff;
   text-decoration: none;
+  font-size: 14px;
   font-weight: 600;
+  transition: color 0.2s ease;
 }
 
 nav a:hover {
   color: #65c8ff;
 }
 
+/* Headings */
 h1 {
   text-align: center;
   color: #102544;
-  font-size: 36px;
-  margin: 35px 0;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 38px 0 28px;
+}
+
+h2 {
+  color: #102544;
 }
 
 h3 {
   color: #102544;
+  font-size: 19px;
 }
 
+/* Forms */
 form {
+  width: calc(100% - 32px);
   max-width: 480px;
-  margin: 25px auto;
+  margin: 25px auto 35px;
   padding: 30px;
-  background: white;
+  background: #ffffff;
   border-radius: 16px;
-  box-shadow: 0 5px 25px #10254412;
+  border: 1px solid #e5ebf3;
+  box-shadow: 0 6px 25px #10254412;
 }
 
 input,
 select {
+  display: block;
   width: 100%;
-  padding: 13px;
-  margin: 10px 0;
+  padding: 13px 14px;
+  margin: 12px 0;
   border: 1px solid #d6dfeb;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #ffffff;
   color: #17243a;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
 select:focus {
-  outline: 2px solid #3185d6;
-  border-color: transparent;
+  outline: none;
+  border-color: #3185d6;
+  box-shadow: 0 0 0 3px #3185d61c;
 }
 
+/* Buttons */
 button {
   background: #1769aa;
-  color: white;
+  color: #ffffff;
   border: none;
   padding: 12px 22px;
-  border-radius: 8px;
-  font-size: 15px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 button:hover {
   background: #104d80;
+  box-shadow: 0 4px 12px #1769aa30;
+  transform: translateY(-1px);
 }
 
+button:active {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Paragraphs */
 p {
   line-height: 1.6;
 }
 
-@media (max-width: 600px) {
-  nav {
-    padding: 15px;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  h1 {
-    font-size: 28px;
-  }
-
-  form {
-    margin: 20px 12px;
-    padding: 20px;
-  }
-}
-
-
+/* Parcel cards */
 .parcel-card {
-  background: white;
+  width: calc(100% - 32px);
   max-width: 650px;
   margin: 20px auto;
-  padding: 24px;
-  border-radius: 14px;
+  padding: 24px 26px;
+  background: #ffffff;
+  border-radius: 15px;
   border: 1px solid #e1e8f0;
   box-shadow: 0 5px 20px #10254410;
   text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.parcel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px #10254418;
 }
 
 .parcel-card h3 {
-  margin-top: 8px;
+  margin: 0 0 14px;
 }
 
 .parcel-card p {
   color: #53647b;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+/* General content alignment */
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  nav {
+    padding: 16px 20px;
+    gap: 16px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin: 28px 0 22px;
+  }
+
+  form {
+    padding: 22px;
+    margin: 20px auto;
+  }
+
+  .parcel-card {
+    padding: 20px;
+    margin: 16px auto;
+  }
+
+  main {
+    padding: 0 12px 30px;
+  }
 }
