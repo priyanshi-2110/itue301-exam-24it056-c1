@@ -7,7 +7,7 @@ const jwt = require("jsonwebtoken");
 // Register
 router.post("/register", async (req, res, next) => {
     try {
-        const { name, email, password, phone } = req.body;
+        const { name, email, password, phone } = req.body || {};
 
         const existing = await Customer.findOne({ email });
 
@@ -46,7 +46,7 @@ router.post("/register", async (req, res, next) => {
 // Login
 router.post("/login", async (req, res, next) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
         const customer = await Customer.findOne({ email }).select("+password");
 
